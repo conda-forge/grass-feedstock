@@ -26,6 +26,10 @@ libgdal_core:
 - '3.13'
 libiconv:
 - '1'
+libintl:
+- '0.22'
+libintl_devel:
+- '0.22'
 libpdal_core:
 - '2.10'
 libpng:
