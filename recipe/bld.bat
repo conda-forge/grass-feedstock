@@ -13,11 +13,6 @@ if errorlevel 1 exit /b 1
 cmake --install build --config Release
 if errorlevel 1 exit /b 1
 
-:: MSVC's -openmp:llvm (picked by CMake's FindOpenMP) links grass_gis.dll against
-:: libomp140.x86_64.dll, a name llvm-openmp's own conda-forge package never ships
-:: (it only provides libomp.dll). Alias it so the DLL can be located at runtime.
-copy "%PREFIX%\Library\bin\libomp.dll" "%PREFIX%\Library\bin\libomp140.x86_64.dll"
-
 echo "===== Installed Files ====="
 dir /s /b %PREFIX%
 
