@@ -20,6 +20,8 @@ cxx_compiler:
 - clangxx
 cxx_compiler_version:
 - '22'
+expat:
+- '2'
 fftw:
 - '3'
 fontconfig:
