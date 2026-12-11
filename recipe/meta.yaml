@@ -19,6 +19,8 @@ build:
   number: 2
   missing_dso_whitelist:
     - "*/grass_*.dll"  # [win]
+  ignore_run_exports:  # [win]
+    - libintl  # [win]
 
 requirements:
   build:
@@ -53,6 +55,7 @@ requirements:
     - libglu        # [linux]
     - libgomp       # [linux]
     - libiconv
+    - libintl-devel  # [win]
     - libpdal-core
     - libpng
     - libpq
