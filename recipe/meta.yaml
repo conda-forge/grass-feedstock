@@ -32,7 +32,7 @@ requirements:
     - m2-bison       # [win]
     - m2-flex        # [win]
     - make           # [unix]
-    - pkg-config
+    - pkgconf
     - sed            # [osx]
   host:
     - bzip2
