@@ -64,11 +64,22 @@ requirements:
     - zstd
   run:
     - libgomp      # [linux]
+    - libintl-devel  # [osx]
     - libopenblas
     - llvm-openmp  # [osx or win]
+    - matplotlib-base
+    - numpy
+    - pillow
     - python
+    - python-dateutil
     - pywin32      # [win]
+    - termcolor
     - wxpython
+    # for grass.jupyter
+    - ipyleaflet
+    - ipython
+    - ipywidgets
+    - xyzservices
 
 test:
   commands:
