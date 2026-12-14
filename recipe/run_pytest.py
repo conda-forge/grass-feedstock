@@ -26,4 +26,17 @@ os.environ["PYTHONPATH"] = os.pathsep.join(
 sys.path.insert(0, python_path)
 
 tests = Path(__file__).with_name("pytest_files.txt").read_text().split()
-sys.exit(pytest.main(["-p", "no:cacheprovider", "-ra", *tests]))
+args = ["-p", "no:cacheprovider", "-ra", *tests]
+if sys.platform == "win32":
+    # In 8.5.0 on Windows, sessions started with grass.script.setup.init have
+    # a doubled GISBASE, so tools do not find color rules (OSGeo/grass#8311).
+    args.extend(
+        f"--deselect={test}"
+        for test in (
+            "raster/r.out.gdal/tests/r_out_gdal_test.py::test_cog",
+            "raster/r.slope.aspect/tests/r_slope_aspect_test.py::test_repeated_output",
+            "python/grass/jupyter/tests/grass_jupyter_map_test.py::test_created_with_env",
+            "python/grass/jupyter/tests/grass_jupyter_map_test.py::test_created_with_session",
+        )
+    )
+sys.exit(pytest.main(args))
