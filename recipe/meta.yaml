@@ -30,6 +30,7 @@ requirements:
     - m2-bison       # [win]
     - m2-flex        # [win]
     - make           # [unix]
+    - ninja          # [win]
     - pkgconf
     - sed            # [osx]
   host:
