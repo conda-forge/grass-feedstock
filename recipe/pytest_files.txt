@@ -1,4 +1,17 @@
 raster/r.out.gdal/tests/r_out_gdal_test.py
+raster/r.in.gdal/tests/r_in_gdal_crs_check_test.py
+vector/v.in.ogr/tests/v_in_ogr_crs_check_test.py
+raster/r.in.pdal/tests/r_in_pdal_copc_test.py
+general/g.proj/tests/g_proj_proj_db_test.py
+vector/v.proj/tests/v_proj_test.py
+raster/r.proj/tests/r_proj_methods_test.py
 raster/r.slope.aspect/tests/r_slope_aspect_test.py
 raster/r.mapcalc/tests/r_mapcalc_nprocs_test.py
+lib/gis/tests/lib_gis_nprocs_option_test.py
+scripts/v.db.univar/tests/v_db_univar_test.py
+scripts/db.test/tests/db_test_test.py
+display/d.legend/tests/d_legend_log_test.py
 python/grass/jupyter/tests/grass_jupyter_map_test.py
+python/grass/app/tests/grass_app_runtime_lib_loading_test.py
+python/grass/script/tests/grass_script_setup_lib_loading_test.py
+python/grass/pygrass/vector/tests/test_basic.py

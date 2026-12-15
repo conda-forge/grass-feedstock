@@ -25,18 +25,30 @@ os.environ["PYTHONPATH"] = os.pathsep.join(
 )
 sys.path.insert(0, python_path)
 
+if sys.platform == "win32":
+    # Keep only the conda environment and Windows on PATH, as GRASS CI does.
+    # grass.lib adds all directories on PATH to the DLL search, and programs
+    # on the CI runners have incompatible DLLs of libraries GRASS uses.
+    keep = tuple(
+        os.path.normcase(path) for path in (sys.prefix, os.environ["SystemRoot"])
+    )
+    os.environ["PATH"] = os.pathsep.join(
+        path
+        for path in os.environ["PATH"].split(os.pathsep)
+        if os.path.normcase(path).startswith(keep)
+    )
+
 tests = Path(__file__).with_name("pytest_files.txt").read_text().split()
 args = ["-p", "no:cacheprovider", "-ra", *tests]
 if sys.platform == "win32":
-    # In 8.5.0 on Windows, sessions started with grass.script.setup.init have
-    # a doubled GISBASE, so tools do not find color rules (OSGeo/grass#8311).
+    # db.test needs the diff program. test_grass_lib_usable_after_init is
+    # marked as an expected failure on Windows (strict xfail), but the reason
+    # applies only to MinGW builds, so it passes here.
     args.extend(
         f"--deselect={test}"
         for test in (
-            "raster/r.out.gdal/tests/r_out_gdal_test.py::test_cog",
-            "raster/r.slope.aspect/tests/r_slope_aspect_test.py::test_repeated_output",
-            "python/grass/jupyter/tests/grass_jupyter_map_test.py::test_created_with_env",
-            "python/grass/jupyter/tests/grass_jupyter_map_test.py::test_created_with_session",
+            "scripts/db.test/tests/db_test_test.py",
+            "python/grass/script/tests/grass_script_setup_lib_loading_test.py::test_grass_lib_usable_after_init",
         )
     )
 sys.exit(pytest.main(args))
