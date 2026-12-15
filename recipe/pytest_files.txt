@@ -1,0 +1,4 @@
+raster/r.out.gdal/tests/r_out_gdal_test.py
+raster/r.slope.aspect/tests/r_slope_aspect_test.py
+raster/r.mapcalc/tests/r_mapcalc_nprocs_test.py
+python/grass/jupyter/tests/grass_jupyter_map_test.py

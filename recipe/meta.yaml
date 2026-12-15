@@ -72,6 +72,21 @@ requirements:
     - wxpython
 
 test:
+  source_files:
+    - pyproject.toml
+    - python/grass/jupyter/tests
+    - raster/conftest.py
+    - raster/r.mapcalc/tests
+    - raster/r.out.gdal/tests
+    - raster/r.slope.aspect/tests
+  files:
+    - run_pytest.py
+    - pytest_files.txt
+  requires:
+    - pytest
+    - pytest-timeout
+    - numpy
+    - ipython
   commands:
     - grass --version  # [unix and build_platform == target_platform]
     - grass --tmp-project XY --exec g.region -p  # [unix and build_platform == target_platform]
@@ -79,6 +94,7 @@ test:
     # continue after it.
     - call grass --version  # [win]
     - call grass --tmp-project XY --exec g.region -p  # [win]
+    - python run_pytest.py
 
 about:
   home: https://grass.osgeo.org/
