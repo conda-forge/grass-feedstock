@@ -32,11 +32,9 @@ requirements:
     - make           # [unix]
     - ninja          # [win]
     - pkgconf
-    - sed            # [osx]
   host:
     - bzip2
     - cairo
-    - expat         # [osx and arm64]
     - fftw
     - fontconfig
     - freetype
