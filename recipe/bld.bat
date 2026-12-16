@@ -14,6 +14,9 @@ if errorlevel 1 exit /b 1
 cmake --install build --config Release
 if errorlevel 1 exit /b 1
 
+"%PYTHON%" "%RECIPE_DIR%\fix_fontcap.py"
+if errorlevel 1 exit /b 1
+
 :: With /openmp:llvm, the linker finds libomp.lib of Visual Studio first
 :: unless /LIBPATH points to conda's. Fail if grass_gis.dll imports the
 :: OpenMP runtime of Visual Studio (libomp140.x86_64.dll), which is not

@@ -8,6 +8,7 @@ cmake -B build $CMAKE_ARGS \
 	-DCMAKE_CXX_FLAGS="$CXXFLAGS -D_LIBCPP_DISABLE_AVAILABILITY"
 cmake --build build -j$CPU_COUNT
 cmake --install build
+$PYTHON "$RECIPE_DIR/fix_fontcap.py"
 
 echo "===== Installed Files ====="
 find $PREFIX
