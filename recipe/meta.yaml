@@ -10,7 +10,7 @@ source:
   sha256: {{ sha256 }}
 
 build:
-  number: 0
+  number: 1
   missing_dso_whitelist:
     - "*/grass_*.dll"  # [win]
 
@@ -58,6 +58,7 @@ requirements:
     - zlib
     - zstd
   run:
+    - gdal
     - libgomp      # [linux]
     - libintl-devel  # [osx]
     - libopenblas
@@ -104,6 +105,7 @@ test:
     - run_pytest.py
     - pytest_files.txt
     - test_default_font.py
+    - test_gdal_bindings.py
   requires:
     - pytest
     - pytest-timeout
